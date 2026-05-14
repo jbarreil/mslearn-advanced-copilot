@@ -31,6 +31,19 @@ def countries():
     return list(data.keys())
 
 
+def _find_key(container: dict, lookup: str) -> str:
+    for key in container:
+        if key.lower() == lookup.lower():
+            return key
+    raise HTTPException(status_code=404, detail=f"{lookup} not found")
+
+
+@app.get('/countries/{country}')
+def cities(country: str):
+    country_key = _find_key(data, country)
+    return list(data[country_key].keys())
+
+
 @app.get('/countries/{country}/{city}/{month}')
 def monthly_average(country: str, city: str, month: str):
     return data[country][city][month]
